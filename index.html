@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulador de estudos com questões reais do ENEM">
+    <title>Acertei ENEM</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .percentual-simulador {
+            margin-left: 12px;
+            font-weight: 800;
+            color: var(--azul);
+        }
+    </style>
+</head>
+<body>
+
+<header class="topo">
+    <div class="topo-conteudo">
+        <div class="topo-brand">
+            <div class="logo" aria-label="Acertei ENEM">
+                <span class="logo-icone" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" role="img" focusable="false">
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2563eb"></stop>
+                                <stop offset="100%" stop-color="#7c3aed"></stop>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="28" fill="url(#logo-gradient)"></circle>
+                        <path d="M22 33l7 7 13-15" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <circle cx="46" cy="20" r="6" fill="#fbbf24"></circle>
+                    </svg>
+                </span>
+                <span class="logo-texto">Acertei ENEM</span>
+            </div>
+            <div class="sublogo">Estude com questões de provas anteriores</div>
+        </div>
+
+        <div class="topo-acessibilidade" aria-hidden="false">
+            <button id="btn-ler" class="icon-btn" aria-label="Ler a questão" title="Ouvir questão">🔊</button>
+            <button id="btn-font-aumentar" class="icon-btn" aria-label="Aumentar fonte" title="Aumentar fonte">A+</button>
+            <button id="btn-font-diminuir" class="icon-btn" aria-label="Diminuir fonte" title="Diminuir fonte">A-</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- CONFIGURAÇÃO -->
+    <section id="tela-configuracao" class="card">
+        <h1>Configure seu simulado</h1>
+        <p class="descricao">Escolha o ano, a área e a quantidade de questões.</p>
+
+        <div class="campo">
+            <label for="ano">Ano do ENEM</label>
+            <select id="ano">
+                <option value="2023">ENEM 2023</option>
+                <option value="2022">ENEM 2022</option>
+                <option value="2021">ENEM 2021</option>
+                <option value="2020">ENEM 2020</option>
+                <option value="2019">ENEM 2019</option>
+                <option value="2018">ENEM 2018</option>
+                <option value="2017">ENEM 2017</option>
+                <option value="2016">ENEM 2016</option>
+                <option value="2015">ENEM 2015</option>
+                <option value="2014">ENEM 2014</option>
+                <option value="2013">ENEM 2013</option>
+                <option value="2012">ENEM 2012</option>
+                <option value="2011">ENEM 2011</option>
+                <option value="2010">ENEM 2010</option>
+                <option value="2009">ENEM 2009</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="disciplina">Área do conhecimento</label>
+            <select id="disciplina">
+                <option value="matematica">Matemática e suas Tecnologias</option>
+                <option value="ciencias-natureza">Ciências da Natureza e suas Tecnologias</option>
+                <option value="ciencias-humanas">Ciências Humanas e suas Tecnologias</option>
+                <option value="linguagens">Linguagens, Códigos e suas Tecnologias</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="quantidade">Quantidade de questões</label>
+            <select id="quantidade">
+                <option value="5">5 questões</option>
+                <option value="10" selected>10 questões</option>
+                <option value="20">20 questões</option>
+                <option value="30">30 questões</option>
+                <option value="45">45 questões</option>
+            </select>
+        </div>
+
+        <label class="check">
+            <input type="checkbox" id="embaralhar" checked>
+            <span>Embaralhar as questões</span>
+        </label>
+
+        <button id="btn-iniciar" class="btn btn-principal">
+            🚀 Começar Simulado
+        </button>
+
+        <div id="loading-config" class="loading escondido">
+            <div class="spinner"></div>
+            <strong>Carregando questões reais do ENEM...</strong>
+            <span>Estamos buscando as páginas da prova selecionada.</span>
+        </div>
+
+        <div id="erro-config" class="erro escondido"></div>
+
+        <div class="fonte-info">
+            As questões são carregadas da API ENEM. O sistema não cria questões fictícias.
+        </div>
+    </section>
+
+    <!-- SIMULADO -->
+    <section id="tela-simulado" class="escondido">
+
+        <div class="simulado-topo card">
+                <div>
+                <div>
+                    <strong id="informacao-questao">Questão 1 de 10</strong>
+                    <span id="contador-acertos">Acertos: 0</span>
+                    <span id="percentual-simulador" class="percentual-simulador">0%</span>
+                </div>
+                <button id="btn-voltar-simulador" class="btn btn-voltar" type="button">⬅️ Voltar / Cancelar</button>
+            </div>
+            <div class="progresso">
+                <div id="barra-progresso"></div>
+            </div>
+        </div>
+
+        <article class="card questao">
+
+            <div class="badges">
+                <span id="ano-questao" class="badge">ENEM 2023</span>
+                <span id="disciplina-questao" class="badge">Matemática</span>
+            </div>
+
+            <h2 id="titulo-questao">Questão</h2>
+
+            <div id="contexto-questao" class="enunciado"></div>
+
+            <div id="arquivos-questao" class="arquivos"></div>
+
+            <p id="introducao-alternativas" class="introducao"></p>
+
+            <div id="alternativas" class="alternativas"></div>
+
+            <div id="feedback" class="feedback"></div>
+
+            <div class="acoes">
+                <button id="btn-responder" class="btn btn-principal">
+                    Responder
+                </button>
+
+                <button id="btn-proxima" class="btn btn-verde escondido">
+                    Próxima questão ➡️
+                </button>
+            </div>
+
+        </article>
+    </section>
+
+    <!-- RESULTADO -->
+    <section id="tela-resultado" class="card resultado escondido">
+        <div class="resultado-icone">🏆</div>
+        <h1>Simulado concluído!</h1>
+
+        <div class="percentual" id="percentual">0%</div>
+
+        <div class="resumo">
+            <div>
+                <strong id="total-acertos">0</strong>
+                <span>Acertos</span>
+            </div>
+            <div>
+                <strong id="total-erros">0</strong>
+                <span>Erros</span>
+            </div>
+            <div>
+                <strong id="total-questoes">0</strong>
+                <span>Questões</span>
+            </div>
+        </div>
+
+        <div class="acoes">
+            <button id="btn-revisar" class="btn btn-secundario">
+                📚 Revisar respostas
+            </button>
+            <button id="btn-novo" class="btn btn-principal">
+                🔄 Novo simulado
+            </button>
+        </div>
+    </section>
+
+    <!-- REVISÃO -->
+    <section id="tela-revisao" class="card escondido">
+        <h1>📚 Revisão do simulado</h1>
+        <p class="descricao">Confira quais questões você acertou e errou.</p>
+
+        <div id="lista-revisao"></div>
+
+        <button id="btn-voltar" class="btn btn-principal">
+            ← Voltar ao resultado
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <p>Projeto educacional — Acertei ENEM</p>
+    <p>Dados das questões: API ENEM</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

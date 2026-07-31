@@ -1,0 +1,93 @@
+# ==========================================================
+
+# ACERTEI ENEM — .gitignore
+
+# ==========================================================
+
+# Sistema operacional
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node.js / NPM (caso o projeto utilize futuramente)
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Arquivos de ambiente e configurações locais
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+
+*.log
+logs/
+
+# Arquivos temporários
+
+*.tmp
+*.temp
+*.bak
+*.old
+~*
+
+# Cache
+
+.cache/
+.parcel-cache/
+.vite/
+dist/
+build/
+
+# Testes / cobertura
+
+coverage/
+.nyc_output/
+
+# Arquivos gerados localmente
+
+*.local
+
+# Credenciais e chaves
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Configurações locais específicas
+
+config.local.js
+settings.local.js
+
+# Backups
+
+backup/
+backups/
+*.backup
+
+# Arquivos de sistema / temporários
+
+*.orig
+*.rej
+
+# ==========================================================
+
+# FIM — ACERTEI ENEM
+
+# ==========================================================
