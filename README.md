@@ -38,3 +38,15 @@ Este projeto pode ser utilizado como recurso de apoio aos estudos, atividades pe
 ---
 
 **Acertei ENEM — Pratique. Acompanhe. Evolua. 🎯📚**
+## 📱 Baixe o Acertei ENEM
+
+Acesse a versão mais recente do aplicativo Android:
+
+### 🎓 Acertei ENEM v1.0.0
+
+**[⬇️ Download do Acertei ENEM para Android](../../releases/latest)**
+
+Ou acesse a seção **Releases** para visualizar todas as versões disponíveis.
+
+> **Observação:** o aplicativo é distribuído em formato APK para dispositivos Android.
+
